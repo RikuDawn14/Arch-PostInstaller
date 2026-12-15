@@ -11,6 +11,24 @@ source "${SCRIPT_DIR}/config.sh"
 source "${SCRIPT_DIR}/lib/common.sh"
 
 # ==========================================
+# Command-Line Arguments
+# ==========================================
+
+show_help() {
+    cat << EOF
+Arch-PostInstaller
+
+Usage:
+    sudo ./install.sh [OPTIONS]
+
+Options:
+    --dry-run       Preview actions without making changes
+    --help          Display this help message
+
+EOF
+}
+
+# ==========================================
 # Initialize Logging
 # ==========================================
 
@@ -30,3 +48,4 @@ if ! run_preflight; then
 fi
 
 log_success "All preflight checks passed"
+

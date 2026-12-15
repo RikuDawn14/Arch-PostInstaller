@@ -135,6 +135,16 @@ check_pacman_lock() {
     fi
 }
 
+check_network() {
+    if curl --head --silent --show-error --fail --max-time 10 https://archlinux.org/ >/dev/null; then
+        log_success "Internet connection available"
+        return 0
+    else
+        log_error "Unable to reach Arch Linux servers"
+        return 1
+    fi
+}
+
 run_preflight() {
     log_info "Running preflight checklist..."
     [[ -r "$REQUIRED_COMMANDS_FILE" ]] || {
@@ -151,6 +161,7 @@ run_preflight() {
             check_command "$command" || return 1
         done < "$REQUIRED_COMMANDS_FILE"
         check_pacman_lock || return 1
+        check_network || return 1
         log_success "Preflight checklist completed"
         return 0
     else

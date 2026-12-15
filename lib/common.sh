@@ -124,3 +124,37 @@ check_command() {
         return 1
     fi
 }
+
+check_pacman_lock() {
+    if [[ ! -e "/var/lib/pacman/db.lck" ]]; then
+        log_success "No pacman lock"
+        return 0
+    else
+        log_error "Pacman lock exists, please check for package operations"
+        return 1
+    fi
+}
+
+run_preflight() {
+    log_info "Running preflight checklist..."
+    [[ -r "$REQUIRED_COMMANDS_FILE" ]] || {
+        log_error "Required commands file is missing or unreadable"
+        return 1
+    }
+
+    if check_root && check_os; then
+        check_architecture || return 1
+        check_target_user || return 1
+        get_target_home || return 1
+        while IFS= read -r command || [[ -n "$command" ]]; do
+            [[ -z "$command" || "$command" == \#* ]] && continue
+            check_command "$command" || return 1
+        done < "$REQUIRED_COMMANDS_FILE"
+        check_pacman_lock || return 1
+        log_success "Preflight checklist completed"
+        return 0
+    else
+        log_error "Something went wrong, check logs to fix"
+        return 1
+    fi
+}

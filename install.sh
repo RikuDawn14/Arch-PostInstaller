@@ -19,3 +19,14 @@ LOG_FILE="arch-setup-$(date '+%Y%m%d-%H%M%S').log"
 init_logging "$LOG_DIR" "$LOG_FILE"
 
 log_info "Arch-PostInstaller starting"
+
+# ==========================================
+# Preflight Checks
+# ==========================================
+
+if ! run_preflight; then
+    log_error "Preflight failed. Installer cannot continue."
+    exit 1
+fi
+
+log_success "All preflight checks passed"

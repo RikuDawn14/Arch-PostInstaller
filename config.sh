@@ -2,6 +2,8 @@
 # User Configuration
 #=====================
 
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+
 #=====================
 # 1.System Identity
 #=====================
@@ -158,6 +160,9 @@ LOG_DIR="/var/log/arch-setup"
 
 # Installation state directory
 STATE_DIR="/var/lib/arch-setup/state"
+
+#Preflight configuration commands
+REQUIRED_COMMANDS_FILE="${SCRIPT_DIR}/configs/required_commands.conf"
 
 # Enable resume support
 ENABLE_RESUME=true

@@ -4,5 +4,18 @@ set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 
-#Load user configuration
+# Load user configuration
 source "${SCRIPT_DIR}/config.sh"
+
+# Load common functions
+source "${SCRIPT_DIR}/lib/common.sh"
+
+# ==========================================
+# Initialize Logging
+# ==========================================
+
+LOG_FILE="arch-setup-$(date '+%Y%m%d-%H%M%S').log"
+
+init_logging "$LOG_DIR" "$LOG_FILE"
+
+log_info "Arch-PostInstaller starting"

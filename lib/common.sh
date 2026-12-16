@@ -46,6 +46,60 @@ init_logging() {
 }
 
 #====================================
+# Command Execution
+#====================================
+
+run_command() {
+    if [[ "$DRY_RUN" == true ]]; then
+        printf '[DRY-RUN] Would run:'
+        printf ' %q' "$@"
+        printf '\n'
+        return 0
+    fi
+
+    "$@"
+}
+
+# ==========================================
+# Package Management
+# ==========================================
+
+load_package_manifest() {
+    local manifest="$1"
+    local package
+
+    PACKAGE_LIST=()
+
+    if [[ ! -f "$manifest" ]]; then
+        log_error "Package manifest [$manifest] does not exist"
+        return 1
+    fi
+
+    if [[ ! -r "$manifest" ]]; then
+        log_error "Package manifest [$manifest] is not readable"
+        return 1
+    fi
+
+    while IFS= read -r package || [[ -n "$package" ]]; do
+        [[ -z "$package" || "$package" == \#* ]] && continue
+
+        PACKAGE_LIST+=("$package")
+    done < "$manifest"
+
+    log_success "Loaded ${#PACKAGE_LIST[@]} packages from [$(basename "$manifest")]"
+}
+
+install_packages() {
+    if [[ $# -eq 0 ]]; then
+        log_info "No packages to install"
+        return 0
+    fi
+
+    log_info "Installing packages: $*"
+    run_command pacman -S --needed "$@"
+}
+
+#====================================
 # Preflight Checks
 #====================================
 

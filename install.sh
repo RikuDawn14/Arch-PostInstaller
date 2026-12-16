@@ -29,8 +29,32 @@ EOF
 }
 
 parse_arguments() {
-    
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --dry-run)
+                DRY_RUN="true"
+                shift
+                ;;
+            --help)
+                show_help
+                exit 0
+                ;;
+            *)
+                printf "Unknown option: %s\n" "$1" >&2
+                return 1
+                ;;
+        esac
+    done
 }
+
+if ! parse_arguments "$@"; then
+    exit 1
+fi
+
+if [[ "$EUID" -ne 0 ]]; then
+    printf "Error: This installer must be run as root.\n" >&2
+    exit 1
+fi
 
 # ==========================================
 # Initialize Logging
@@ -53,3 +77,20 @@ fi
 
 log_success "All preflight checks passed"
 
+# ==========================================
+# Official Package Installation
+# ==========================================
+
+log_info "Starting official package installation"
+
+if ! load_package_manifest "$OFFICIAL_PACKAGES_FILE"; then
+    log_error "Unable to load official package manifest"
+    exit 1
+fi
+
+if ! install_packages "${PACKAGE_LIST[@]}"; then
+    log_error "Official package installation failed"
+    exit 1
+fi
+
+log_success "Official package installation completed"

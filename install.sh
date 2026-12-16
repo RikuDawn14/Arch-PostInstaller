@@ -83,6 +83,11 @@ log_success "All preflight checks passed"
 
 log_info "Starting official package installation"
 
+if ! run_command pacman -Syu; then
+    log_error "System update failed"
+    exit 1
+fi
+
 if ! load_package_manifest "$OFFICIAL_PACKAGES_FILE"; then
     log_error "Unable to load official package manifest"
     exit 1

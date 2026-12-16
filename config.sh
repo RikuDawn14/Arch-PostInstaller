@@ -161,7 +161,7 @@ LOG_DIR="/var/log/arch-setup"
 # Installation state directory
 STATE_DIR="/var/lib/arch-setup/state"
 
-#Preflight configuration commands
+# Preflight configuration commands
 REQUIRED_COMMANDS_FILE="${SCRIPT_DIR}/configs/required_commands.conf"
 
 # Enable resume support
@@ -172,3 +172,9 @@ REQUIRE_CONFIRMATION=true
 
 # Default to normal execution (not dry-run)
 DRY_RUN=false
+
+# Offical packages
+OFFICIAL_PACKAGES_FILE="${SCRIPT_DIR}/packages/official.conf"
+
+# AUR packages
+AUR_PACKAGES_FILE="${SCRIPT_DIR}/packages/aur.conf"

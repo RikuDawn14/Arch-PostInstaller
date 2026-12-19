@@ -130,6 +130,16 @@ install_packages() {
 }
 
 #====================================
+# AUR Managment
+#====================================
+
+install_paru() {
+    local build_dir="${TARGET_HOME}/.cache/arch-postinstaller/paru"
+    
+
+
+
+#====================================
 # Preflight Checks
 #====================================
 

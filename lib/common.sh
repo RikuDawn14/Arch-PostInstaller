@@ -61,6 +61,36 @@ run_command() {
 }
 
 # ==========================================
+# User Confirmation
+# ==========================================
+
+confirm_action() {
+    local prompt="$1"
+    local response
+
+    if [[ "$REQUIRE_CONFERMATION" != true ]]; then
+        log_info "Confirmation disabled. Automatically approving: $prompt"
+        return 0
+    fi
+
+    printf '%s [y/N]: ' "$prompt"
+
+    if ! read -r response; then
+        log_warning "Unable to read confirmation. Defaulting to no."
+        return 1
+    fi
+
+    case "$response" in 
+        [yY]|[yY][eE][sS])
+            return 0
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+}
+
+# ==========================================
 # Package Management
 # ==========================================
 

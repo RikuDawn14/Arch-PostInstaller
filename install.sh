@@ -84,7 +84,7 @@ log_success "All preflight checks passed"
 log_info "Starting official package installation"
 
 if confirm_action "Do you want to update the system?"; then
-    if run_command pacman -Syu; then
+    if ! run_command pacman -Syu; then
         log_error "System update failed"
         exit 1
     fi
@@ -98,17 +98,12 @@ if ! load_package_manifest "$OFFICIAL_PACKAGES_FILE"; then
 fi
 
 if confirm_action "Do you want to install offical packages?"; then
-    if ! install_packages "${PACKAGE_LIST[@]}"; THEN
+    if ! install_packages "${PACKAGE_LIST[@]}"; then
         log_error "Offical package installation failed"
         exit 1
     fi
 else
     log_warning "Offical package installation skipped"
-fi
-
-if ! install_packages "${PACKAGE_LIST[@]}"; then
-    log_error "Official package installation failed"
-    exit 1
 fi
 
 log_success "Official package installation completed"

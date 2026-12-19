@@ -68,7 +68,7 @@ confirm_action() {
     local prompt="$1"
     local response
 
-    if [[ "$REQUIRE_CONFERMATION" != true ]]; then
+    if [[ "$REQUIRE_CONFIRMATION" != true ]]; then
         log_info "Confirmation disabled. Automatically approving: $prompt"
         return 0
     fi

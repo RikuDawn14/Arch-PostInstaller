@@ -135,7 +135,7 @@ install_packages() {
 
 install_paru() {
     local build_dir="${TARGET_HOME}/.cache/arch-postinstaller/paru"
-    local build_parent"${build_dir%/*}"
+    local build_parent="${build_dir%/*}"
     
     if command -v paru &>/dev/null; then
         log_success "paru is already installed"

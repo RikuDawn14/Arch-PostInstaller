@@ -136,8 +136,48 @@ install_packages() {
 install_paru() {
     local build_dir="${TARGET_HOME}/.cache/arch-postinstaller/paru"
     
+    if command -v paru &>/dev/null; then
+        log_success "paru is already installed"
+        return 0
+    fi
 
+    log_info "Preparing to install paru"
 
+    if ! run_command installed -d -o "$TARGET_USER" -g "$TARGET_USER" "$build_dir"; then
+        log_error "Unable to create paru build directory"
+        return 1
+    fi
+
+    if [[ ! -d "${build_dir}/.git" ]]; then
+        if ! run_command runuser -u "$TARGET_USER" -- git clone \
+            https://aur.archlinux.org/paru.git "$build_dir"; then
+            log_error "Failed to clone paru repository"
+            return 1
+        fi
+    else
+        log_info "Existing paru build repository found"
+    fi
+
+    log_info "paru PKGBUILD is located at ${build_dir}/PKGBUILD"
+
+    if ! confirm_action "Have you reviewed the paru PKGBUILD and want to build it?"; then
+        log_warning "paru installation skipped"
+        return 1
+    fi
+
+    if ! run_command runuser -u "$TARGET_USER" -- bash -c \
+        'cd "$1" && makepkg -si' _ "$build_dir"; then
+        log_error "paru build or installation failed"
+        return 1
+    fi
+
+    if ! command -v paru &>/dev/null; then
+        log_error "paru installation could not be verified"
+        return 1
+    fi
+
+    log_success "paru installed successfully"
+    return 0
 
 #====================================
 # Preflight Checks

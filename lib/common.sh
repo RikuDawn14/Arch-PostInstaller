@@ -135,6 +135,7 @@ install_packages() {
 
 install_paru() {
     local build_dir="${TARGET_HOME}/.cache/arch-postinstaller/paru"
+    local build_parent"${build_dir%/*}"
     
     if command -v paru &>/dev/null; then
         log_success "paru is already installed"
@@ -148,7 +149,7 @@ install_paru() {
 
     log_info "Preparing to install paru"
 
-    if ! run_command install -d -o "$TARGET_USER" -g "$TARGET_USER" "$build_dir"; then
+    if ! run_command install -d -o "$TARGET_USER" -g "$TARGET_USER" "$build_parent"; then
         log_error "Unable to create paru build directory"
         return 1
     fi

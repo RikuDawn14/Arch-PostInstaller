@@ -107,3 +107,25 @@ else
 fi
 
 log_success "Official package installation completed"
+
+# ==========================================
+# AUR Package Installation
+# ==========================================
+
+log_info "Starting AUR package installation"
+
+if ! load_package_manifest "$AUR_PACKAGES_FILE"; then
+    log_error "Unable to load AUR package manifest"
+    exit 1
+fi
+
+if confirm_action "Do you want to install AUR packages?"; then
+    if ! install_aur_packages "${PACKAGE_LIST[@]}"; then
+        log_error "AUR package installation failed"
+        exit 1
+    fi
+else
+    log_warning "AUR package installation skipped"
+fi
+
+log_success "AUR package installation completed"

@@ -195,14 +195,7 @@ install_paru() {
 }
 
 install_aur_packages() {
-    log_info "Starting AUR package installation"
-
-    if ! load_package_manifest "$AUR_PACKAGES_FILE"; then
-        log_error "Unable to load AUR package manifest"
-        return 1
-    fi
-
-    if [[ ${#PACKAGE_LIST[@]} -eq 0 ]]; then
+    if [[ $# -eq 0 ]]; then
         log_info "No AUR packages configured"
         return 0
     fi
@@ -214,17 +207,13 @@ install_aur_packages() {
         fi
     fi
 
-    if ! confirm_action "Do you want to install AUR packages?"; then
-        log_warning "AUR package installation skipped"
-        return 1
-    fi
+    log_info "Installing AUR packages: $*"
 
     if ! run_command runuser -u "$TARGET_USER" -- paru -S --needed "${PACKAGE_LIST[@]}"; then
         log_error "AUR package installation failed"
         return 1
     fi
 
-    log_success "AUR package installation completed"
     return 0
 }
 

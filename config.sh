@@ -16,7 +16,7 @@ SYSTEM_HOSTNAME="Aquila"
 
 # Regional settings
 TIMEZONE="America/Los_Angeles"
-LOCALE="en_US.utf-8"
+LOCALE="en_US.UTF-8"
 KEYBOARD_LAYOUT="us"
 
 #=====================
@@ -57,17 +57,7 @@ INSTALL_FZF=true
 INSTALL_ZOXIDE=true
 
 # ==========================================
-# 4. Hardware Support
-# ==========================================
-
-# Graphics support
-INSTALL_AMD_GRAPHICS=true
-
-# CPU microcode
-INSTALL_CPU_MICROCODE=true
-
-# ==========================================
-# 5. System Services
+# 4. System Services
 # ==========================================
 
 # Networking
@@ -87,7 +77,7 @@ FIREWALL_BACKEND="ufw"
 ENABLE_PRINTING=true
 
 # ==========================================
-# 6. Development Tools
+# 5. Development Tools
 # ==========================================
 
 # Version control
@@ -105,7 +95,7 @@ INSTALL_CMAKE=true
 INSTALL_GDB=true
 
 # ==========================================
-# 7. Multimedia
+# 6. Multimedia
 # ==========================================
 
 # Media playback
@@ -123,14 +113,14 @@ INSTALL_MAKEMKV=true
 INSTALL_PICARD=true
 
 # ==========================================
-# 8. Package Sources
+# 7. Package Sources
 # ==========================================
 
 # Allow installation of explicitly approved AUR packages
 ENABLE_AUR=true
 
 # ==========================================
-# 9. Dotfiles
+# 8. Dotfiles
 # ==========================================
 
 # Dotfiles repository
@@ -146,7 +136,7 @@ DOTFILES_MANAGER="stow"
 DEPLOY_DOTFILES=true
 
 # ==========================================
-# 10. Installer Behavior
+# 9. Installer Behavior
 # ==========================================
 
 # Create backups before modifying existing configurations

@@ -10,6 +10,12 @@ source "${SCRIPT_DIR}/config.sh"
 # Load common functions
 source "${SCRIPT_DIR}/lib/common.sh"
 
+# Load preflight functions
+source "${SCRIPT_DIR}/lib/preflight.sh"
+
+# Load package installation functions
+source "${SCRIPT_DIR}/lib/packages.sh"
+
 # ==========================================
 # Command-Line Arguments
 # ==========================================

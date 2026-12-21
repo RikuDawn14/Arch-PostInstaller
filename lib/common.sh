@@ -146,6 +146,11 @@ install_paru() {
         log_info "DRY-RUN: paru bootstrap would be preformed"
         return 0
     fi
+    
+    if [[ -z "$TARGET_HOME" || -d "$TARGET_HOME" ]]; then
+        log_error "Target home directory is unavailable"
+        return 1
+    fi
 
     log_info "Preparing to install paru"
 
@@ -186,6 +191,40 @@ install_paru() {
     fi
 
     log_success "paru installed successfully"
+    return 0
+}
+
+install_aur_packages() {
+    log_info "Starting AUR package installation"
+
+    if ! load_package_manifest "$AUR_PACKAGES_FILE"; then
+        log_error "Unable to load AUR package manifest"
+        return 1
+    fi
+
+    if [[ ${#PACKAGE_LIST[@]} -eq 0 ]]; then
+        log_info "No AUR packages configured"
+        return 0
+    fi
+
+    if ! pacman -Q paru &>/dev/null; then
+        if ! install_paru; then
+            log_error "Unable to install paru"
+            return 1
+        fi
+    fi
+
+    if ! confirm_action "Do you want to install AUR packages?"; then
+        log_warning "AUR package installation skipped"
+        return 1
+    fi
+
+    if ! run_command runuser -u "$TARGET_USER" -- paru -S --needed "${PACKAGE_LIST[@]}"; then
+        log_error "AUR package installation failed"
+        return 1
+    fi
+
+    log_success "AUR package installation completed"
     return 0
 }
 

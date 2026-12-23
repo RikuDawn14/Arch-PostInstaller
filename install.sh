@@ -16,6 +16,9 @@ source "${SCRIPT_DIR}/lib/preflight.sh"
 # Load package installation functions
 source "${SCRIPT_DIR}/lib/packages.sh"
 
+# Load service configuration functions
+source "${SCRIPT_DIR}/lib/services.sh"
+
 # ==========================================
 # Command-Line Arguments
 # ==========================================
@@ -103,13 +106,13 @@ if ! load_package_manifest "$OFFICIAL_PACKAGES_FILE"; then
     exit 1
 fi
 
-if confirm_action "Do you want to install offical packages?"; then
+if confirm_action "Do you want to install official packages?"; then
     if ! install_packages "${PACKAGE_LIST[@]}"; then
-        log_error "Offical package installation failed"
+        log_error "Official package installation failed"
         exit 1
     fi
 else
-    log_warning "Offical package installation skipped"
+    log_warning "Official package installation skipped"
 fi
 
 log_success "Official package installation completed"
@@ -127,7 +130,6 @@ fi
 
 if confirm_action "Do you want to install AUR packages?"; then
     if ! install_aur_packages "${PACKAGE_LIST[@]}"; then
-        log_error "AUR package installation failed"
         exit 1
     fi
 else
@@ -135,3 +137,30 @@ else
 fi
 
 log_success "AUR package installation completed"
+
+# ==========================================
+# System Service Configuration
+# ==========================================
+
+log_info "Starting system service configuration"
+
+if ! configure_display_manager; then
+    exit 1
+fi
+
+if ! configure_firewall; then
+    exit 1
+fi
+
+if ! configure_printing; then
+    exit 1
+fi
+
+log_success "System service configuration completed"
+
+# ==========================================
+# Installation Complete
+# ==========================================
+
+log_success "Arch-PostInstaller completed successfully"
+exit 0

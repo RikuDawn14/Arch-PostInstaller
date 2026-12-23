@@ -52,6 +52,10 @@ disable_service() {
     return 0
 }
 
+# ==========================================
+# Services
+# ==========================================
+
 configure_display_manager() {
     log_info "Configuring display manager"
 
@@ -115,5 +119,22 @@ configure_ufw() {
         return 1
     fi
 
+    return 0
+}
+
+configure_printing() {
+    log_info "Configuring printing service"
+
+    if [[ "${ENABLE_PRINTING}" != "true" ]]; then
+        log_info "Printing is disabled in configuration"
+        return 0
+    fi
+
+    if ! enable_service "cups.service"; then
+        log_error "Printing configuration failed"
+        return 1
+    fi
+
+    log_success "Printing service configured"
     return 0
 }

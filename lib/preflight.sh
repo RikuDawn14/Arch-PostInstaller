@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 #====================================
-# Preflight Checks
+# Arch-PostInstaller - Preflight Checks
 #====================================
 
 check_root() {

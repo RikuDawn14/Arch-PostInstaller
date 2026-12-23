@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# ==========================================
+# Arch-PostInstaller - Installation Script
+# ==========================================
+
 set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"

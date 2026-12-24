@@ -23,6 +23,9 @@ source "${SCRIPT_DIR}/lib/packages.sh"
 # Load service configuration functions
 source "${SCRIPT_DIR}/lib/services.sh"
 
+# Load dotfiles configuration functions
+source "${SCRIPT_DIR}/lib/dotfiles.sh"
+
 # ==========================================
 # Command-Line Arguments
 # ==========================================
@@ -161,6 +164,26 @@ if ! configure_printing; then
 fi
 
 log_success "System service configuration completed"
+
+# ==========================================
+# Dotfiles configuration
+# ==========================================
+
+log_info "Starting dotfile configuration"
+
+if [[ "$DEPLOY_DOTFILES" != "true" ]]; then
+    log_info "[DEPLOY_DOTFILES] is not true. Skipping dotfile configuration"
+else 
+    if ! validate_dotfiles_repo; then
+        exit 1
+    fi
+
+    if ! clone_dotfiles_dir; then
+        exit 1
+    fi
+
+    log_success "Dotfile configuration completed"
+fi
 
 # ==========================================
 # Installation Complete

@@ -120,7 +120,7 @@ stow_deploy() {
             return 1
         fi
 
-        if ! remove_dotfile_conflicts "$1"; then
+        if ! remove_dotfile_conflicts "$i"; then
             return 1
         fi
          

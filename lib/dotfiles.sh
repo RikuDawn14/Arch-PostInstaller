@@ -76,6 +76,62 @@ clone_dotfiles_dir() {
 # Dotfiles Deployment
 # ==========================================
 
+deploy_dotfiles() {
+    log_info "Starting dotfile deployment"
+
+    case "$DOTFILES_MANAGER" in 
+        stow)
+            if ! stow_deploy; then
+                log_error "Stow deployment of dotfiles failed"
+                return 1
+            fi
+            ;;
+        *)
+            log_error "No valid dotfile manager configured"
+            return 1
+            ;;
+    esac
+
+    log_success "Dotfile deployment completed"
+    return 0
+}
+
+stow_deploy() {
+    log_info "Deploying dotfiles using GNU Stow"
+
+    if ! command -v stow &>/dev/null; then 
+        log_error "GNU Stow not installed"
+        return 1
+    fi
+
+    if [[ ! -d "$DOTFILES_DIR" ]]; then
+        log_error "Dotfiles directory does not exist"
+        return 1
+    fi
+
+    if [[ ${#STOW_PACKAGES[@]} -eq 0 ]]; then
+        log_error "No Stow packages configured"
+        return 1
+    fi
+
+    for i in "${STOW_PACKAGES[@]}"; do
+        if [[ ! -d "${DOTFILES_DIR}/${i}" ]]; then
+            log_error "No dotfiles for ${i}"
+            return 1
+        fi
+         
+        if ! run_command runuser -u "$TARGET_USER" -- stow \
+                --dir="$DOTFILES_DIR" \
+                --target="$TARGET_HOME" \
+                "$i"; then
+            log_error "Failed to deploy Stow package [$i]"
+            return 1
+        fi
+
+        log_success "Deployed Stow package [$i]"
+    done
+}
+
 # ==========================================
 # Dotfiles Verification
 # ==========================================

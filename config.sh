@@ -82,6 +82,9 @@ DOTFILES_DIR="/home/rikudawn/code/dotfiles"
 # Dotfiles deployment tool
 DOTFILES_MANAGER="stow"
 
+# Dotfiles for Stow
+STOW_PACKAGES=("ghostty" "nvim" "zsh" "tmux")
+
 # Automatically deploy dotfiles
 DEPLOY_DOTFILES=true
 

@@ -111,7 +111,7 @@ configure_ufw() {
 
     if ! confirm_action "Do you want to enable the UFW firewall?"; then
         log_warning "UFW activation cancelled"
-        return 1
+        return 0
     fi
 
     if ! run_command ufw enable; then

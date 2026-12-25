@@ -5,7 +5,7 @@
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 
 #=====================
-# 1.System Identity
+# 1. System Identity
 #=====================
 
 # User account
@@ -20,10 +20,10 @@ LOCALE="en_US.UTF-8"
 KEYBOARD_LAYOUT="us"
 
 #=====================
-# 2.Desktop Enviroment
+# 2.Desktop Environment
 #=====================
 
-# Desktop enviroment
+# Desktop environment
 DESKTOP_ENVIRONMENT="kde"
 
 # Display manager
@@ -48,23 +48,9 @@ SHELL_PROMPT="starship"
 # Terminal emulator
 TERMINAL="ghostty"
 
-# Zsh plugins
-ZSH_AUTOSUGGESTIONS=true
-ZSH_SYNTAX_HIGHLIGHTING=true
-
-# Additional command-line tools
-INSTALL_FZF=true
-INSTALL_ZOXIDE=true
-
 # ==========================================
 # 4. System Services
 # ==========================================
-
-# Networking
-NETWORK_MANAGER="NetworkManager"
-
-# Audio
-AUDIO_SYSTEM="pipewire"
 
 # Bluetooth
 ENABLE_BLUETOOTH=false
@@ -77,50 +63,14 @@ FIREWALL_BACKEND="ufw"
 ENABLE_PRINTING=true
 
 # ==========================================
-# 5. Development Tools
-# ==========================================
-
-# Version control
-INSTALL_GIT=true
-
-# Editor
-INSTALL_NEOVIM=true
-
-# Programming languages
-INSTALL_PYTHON=true
-
-# Development utilities
-INSTALL_BASE_DEVEL=true
-INSTALL_CMAKE=true
-INSTALL_GDB=true
-
-# ==========================================
-# 6. Multimedia
-# ==========================================
-
-# Media playback
-INSTALL_VLC=true
-
-# Image editing
-INSTALL_GIMP=true
-
-# Video processing
-INSTALL_FFMPEG=true
-INSTALL_HANDBRAKE=true
-INSTALL_MAKEMKV=true
-
-# Music library management
-INSTALL_PICARD=true
-
-# ==========================================
-# 7. Package Sources
+# 5. Package Sources
 # ==========================================
 
 # Allow installation of explicitly approved AUR packages
 ENABLE_AUR=true
 
 # ==========================================
-# 8. Dotfiles
+# 6. Dotfiles
 # ==========================================
 
 # Dotfiles repository
@@ -136,7 +86,7 @@ DOTFILES_MANAGER="stow"
 DEPLOY_DOTFILES=true
 
 # ==========================================
-# 9. Installer Behavior
+# 7. Installer Behavior
 # ==========================================
 
 # Create backups before modifying existing configurations
@@ -163,7 +113,7 @@ REQUIRE_CONFIRMATION=true
 # Default to normal execution (not dry-run)
 DRY_RUN=false
 
-# Offical packages
+# Official packages
 OFFICIAL_PACKAGES_FILE="${SCRIPT_DIR}/packages/official.conf"
 
 # AUR packages

@@ -130,20 +130,24 @@ log_success "Official package installation completed"
 
 log_info "Starting AUR package installation"
 
-if ! load_package_manifest "$AUR_PACKAGES_FILE"; then
-    log_error "Unable to load AUR package manifest"
-    exit 1
-fi
-
-if confirm_action "Do you want to install AUR packages?"; then
-    if ! install_aur_packages "${PACKAGE_LIST[@]}"; then
+if [[ "$ENABLE_AUR" != "true" ]]; then
+    log_info "AUR is not enabled in configurations. Skipping AUR package installation."
+else
+    if ! load_package_manifest "$AUR_PACKAGES_FILE"; then
+        log_error "Unable to load AUR package manifest"
         exit 1
     fi
-else
-    log_warning "AUR package installation skipped"
-fi
 
-log_success "AUR package installation completed"
+    if confirm_action "Do you want to install AUR packages?"; then
+        if ! install_aur_packages "${PACKAGE_LIST[@]}"; then
+            exit 1
+        fi
+    else
+        log_warning "AUR package installation skipped"
+    fi
+
+    log_success "AUR package installation completed"
+fi
 
 # ==========================================
 # System Service Configuration

@@ -74,7 +74,7 @@ ENABLE_AUR=true
 # ==========================================
 
 # Dotfiles repository
-DOTFILES_REPO="https://gitea.rikudawn.com/rikudawn/dotfiles"
+DOTFILES_REPO="https://github.com/RikuDawn14/dotfiles"
 
 # Local checkout location
 DOTFILES_DIR="/home/rikudawn/code/dotfiles"

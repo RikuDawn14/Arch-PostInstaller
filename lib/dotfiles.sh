@@ -119,6 +119,10 @@ stow_deploy() {
             log_error "No dotfiles for ${i}"
             return 1
         fi
+
+        if ! remove_dotfile_conflicts "$1"; then
+            return 1
+        fi
          
         if ! run_command runuser -u "$TARGET_USER" -- stow \
                 --dir="$DOTFILES_DIR" \
@@ -130,6 +134,42 @@ stow_deploy() {
 
         log_success "Deployed Stow package [$i]"
     done
+}
+
+remove_dotfile_conflicts() {
+    local package="$1"
+    local package_dir="${DOTFILES_DIR}/${package}"
+    local source_file
+    local relative_path
+    local target_file
+
+    log_info "Checking for existing files in Stow package [${package}]"
+
+    while IFS= read -r -d '' source_file; do
+        relative_path="${source_file#"${package_dir}/"}"
+
+        target_file="${TARGET_HOME}/${relative_path}"
+
+        if [[ ! -e "$target_file" && ! -L "$target_file" ]]; then
+            continue
+        fi
+
+        if [[ -d "$target_file" && ! -L "$target_file" ]]; then
+            log_error "Directory conflict detected at [${target_file}]"
+            return 1
+        fi
+
+        log_warning "Removing existing file [${target_file}]"
+
+        if ! run_command runuser -u "$TARGET_USER" -- rm -- "$target_file"; then
+            log_error "Failed to remove conflicting file [${target_file}]"
+            return 1
+        fi
+
+    done < <(find "$package_dir" \( -type f -o -type l \) -print0)
+
+    log_success "Conflict check completed for Stow package [${package}]"
+    return 0
 }
 
 # ==========================================

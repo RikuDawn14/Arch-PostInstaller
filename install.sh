@@ -187,6 +187,10 @@ else
     fi
 
     log_success "Dotfile configuration completed"
+
+    if ! deploy_dotfiles; then
+        exit 1
+    fi
 fi
 
 # ==========================================

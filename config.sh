@@ -5,7 +5,7 @@
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 
 #=====================
-# 1. System Identity
+# System Identity
 #=====================
 
 # User account
@@ -20,7 +20,7 @@ LOCALE="en_US.UTF-8"
 KEYBOARD_LAYOUT="us"
 
 #=====================
-# 2.Desktop Environment
+# Desktop Environment
 #=====================
 
 # Desktop environment
@@ -36,7 +36,7 @@ KDE_THEME="Breeze-Dark"
 SDDM_THEME="Breeze"
 
 #=====================
-# 3. Shell and Terminal
+# Shell and Terminal
 #=====================
 
 # Default shell
@@ -49,7 +49,7 @@ SHELL_PROMPT="starship"
 TERMINAL="ghostty"
 
 # ==========================================
-# 4. System Services
+# System Services
 # ==========================================
 
 # Bluetooth
@@ -63,14 +63,14 @@ FIREWALL_BACKEND="ufw"
 ENABLE_PRINTING=true
 
 # ==========================================
-# 5. Package Sources
+# Package Sources
 # ==========================================
 
 # Allow installation of explicitly approved AUR packages
 ENABLE_AUR=true
 
 # ==========================================
-# 6. Dotfiles
+# Dotfiles
 # ==========================================
 
 # Dotfiles repository
@@ -89,7 +89,7 @@ STOW_PACKAGES=("ghostty" "nvim" "zsh" "tmux")
 DEPLOY_DOTFILES=true
 
 # ==========================================
-# 7. Installer Behavior
+# Installer Behavior
 # ==========================================
 
 # Create backups before modifying existing configurations

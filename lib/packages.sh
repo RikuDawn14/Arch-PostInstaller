@@ -61,7 +61,7 @@ install_paru() {
         return 0
     fi
     
-    if [[ -z "$TARGET_HOME" || -d "$TARGET_HOME" ]]; then
+    if [[ ! -d "$TARGET_HOME" ]]; then
         log_error "Target home directory is unavailable"
         return 1
     fi
